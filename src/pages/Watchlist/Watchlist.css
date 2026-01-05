@@ -1,0 +1,82 @@
+.watchlist-page {
+  background-color: #000;
+  min-height: 100vh;
+  padding: 100px 60px 60px;
+  color: #fff;
+}
+
+.watchlist-page h1 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* EMPTY STATE */
+.empty-text {
+  color: #aaa;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 100px;
+}
+
+/* GRID */
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.watchlist-card {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.watchlist-card img {
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.watchlist-card:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  z-index: 2;
+}
+
+/* REMOVE BUTTON (ONLY ON HOVER) */
+.remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.8);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.watchlist-card:hover .remove-btn {
+  opacity: 1;
+}
+
+.remove-btn:hover {
+  background-color: #e50914;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .watchlist-page {
+    padding: 80px 20px 40px;
+  }
+
+  .watchlist-page h1 {
+    font-size: 28px;
+  }
+}
